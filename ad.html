@@ -1,0 +1,1866 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin - গুরুত্বপূর্ণ লিংক</title>
+
+    <!-- বাংলা ফন্ট -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap">
+
+    <!-- মূল CSS ডিজাইন -->
+    <link rel="stylesheet"
+        href="mmmm.css">
+
+    <!-- Firebase লাইব্রেরি -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstati c.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- =====================================
+             সাইডবার
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <button class="menu-toggle" id="sideToggle" aria-label="মেনু">
+                
+            </button>
+
+            <div class="profile">
+
+                <div class="avatar">
+                    <img
+                        src="https://masumbillah6778.github.io/images/music-thumbnail-10.jpg"
+                        alt="Admin">
+                </div>
+
+                <strong>Admin Panel</strong>
+                <small>সুপার অ্যাডমিন</small>
+
+            </div>
+
+            <nav class="side-nav">
+
+                <button class="active" data-page="dashboard">
+                    <span class="nav-icon">⌂</span>ড্যাশবোর্ড
+                </button>
+
+                <button data-page="add">
+                    <span class="nav-icon">＋</span>কার্ড অ্যাড
+                </button>
+
+                <button data-page="cards">
+                    <span class="nav-icon">▦</span>সকল কার্ড
+                </button>
+
+                <button data-page="backup">
+                    <span class="nav-icon">⬆️</span>ডাটা আপলোড
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="google-mark">G</div>
+
+                <div class="account-email" id="accountEmail">
+                    Google লগইন প্রয়োজন
+                </div>
+
+                <button class="logout" id="loginBtn">
+                    Google লগইন
+                </button>
+
+                <button class="logout" id="logoutBtn"
+                    style="display:none; margin-top:8px">
+                    ⇥ লগ আউট
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- =====================================
+             মূল কনটেন্ট
+        ====================================== -->
+
+        <div class="main-area">
+
+            <header class="topbar">
+
+                <div>
+
+                    <div class="topbar-title" id="headerTitle">
+                        গুরুত্বপূর্ণ লিংক ম্যানেজমেন্ট সিস্টেম
+                    </div>
+
+                    <div class="topbar-sub">
+                        সহজে নিয়ন্ত্রণ করুন আপনার সাইটের কার্ডগুলো
+                    </div>
+
+                </div>
+
+            </header>
+
+            <main class="content">
+
+                <!-- =====================================
+                     ড্যাশবোর্ড
+                ====================================== -->
+
+                <section class="page active" id="page-dashboard">
+
+                    <div class="stats">
+
+                        <div class="stat">
+                            <span class="stat-icon">🔗</span>
+                            <div>
+                                মোট কার্ড<br>
+                                <b id="dashCount">০ টি</b>
+                            </div>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-icon">👁</span>
+                            <div>
+                                এই ব্রাউজারে দেখা<br>
+                                <b id="dashViews">০ বার</b>
+                            </div>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-icon">👥</span>
+                            <div>
+                                অ্যাডমিন অ্যাকাউন্ট<br>
+                                <b id="dashEmail">—</b>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="cards" id="dashboardCards"></div>
+
+                </section>
+
+                <!-- =====================================
+                     সকল কার্ড
+                ====================================== -->
+
+                <section class="page" id="page-cards">
+
+                    <div class="panel">
+
+                        <h2>
+                            সকল কার্ড
+                            <span id="count"></span>
+                        </h2>
+
+                        <div class="table-wrap">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>নং</th>
+                                        <th>নাম</th>
+                                        <th>লিংক</th>
+                                        <th>পাসওয়ার্ড</th>
+                                        <th>অ্যাকশন</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="tableBody"></tbody>
+
+                            </table>
+
+                            <div id="empty" class="empty" hidden>
+                                কোনো কার্ড নেই
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================
+                     ব্যাকআপ
+                ====================================== -->
+
+                <section class="page" id="page-backup">
+
+                    <div class="panel">
+
+                        <h2>📦 ডাটা ব্যাকআপ ও আপলোড</h2>
+
+                        <div class="upload-area">
+
+                            <div style="font-size:42px">☁️</div>
+
+                            <h3>ব্যাকআপ ফাইল আপলোড করুন</h3>
+
+                            <p>
+                                আগে ডাউনলোড করা JSON ব্যাকআপ ফাইল নির্বাচন করুন।
+                            </p>
+
+                            <input
+                                type="file"
+                                id="backupFile"
+                                accept=".json,application/json">
+
+                            <div class="actions" style="justify-content:center">
+
+                                <button class="btn primary"
+                                    id="restoreBtn" type="button">
+                                    ⬆️ ডাটা আপলোড করুন
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="actions">
+
+                            <button class="btn primary"
+                                id="downloadBackupBtn" type="button">
+                                ⬇️ ব্যাকআপ ডাউনলোড
+                            </button>
+
+                        </div>
+
+                        <div class="backup-note">
+                            ⚠️ ব্যাকআপ ফাইলে কার্ডের পাসওয়ার্ডও থাকতে পারে।
+                            তাই ফাইলটি নিরাপদে রাখবেন এবং অন্য কারও সঙ্গে
+                            শেয়ার করবেন না।
+                        </div>
+
+                        <div class="small">
+                            একই Card ID থাকলে সেই কার্ড আপডেট হবে।
+                            নতুন Card ID হলে নতুন কার্ড যুক্ত হবে।
+                            অন্য কোনো কার্ড মুছে ফেলা হবে না।
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================
+                     নতুন কার্ড / সম্পাদনা
+                ====================================== -->
+
+                <section class="page" id="page-add">
+
+                    <div class="panel">
+
+                        <h2 id="formTitle">
+                            ➕ নতুন কার্ড যুক্ত করুন
+                        </h2>
+
+                        <form id="cardForm">
+
+                            <div class="grid">
+
+                                <div>
+                                    <label for="title">কার্ডের নাম</label>
+                                    <input
+                                        id="title"
+                                        required
+                                        maxlength="100"
+                                        placeholder="কার্ডের নাম">
+                                </div>
+
+                                <div>
+                                    <label for="subtitle">সাবটাইটেল</label>
+                                    <input
+                                        id="subtitle"
+                                        placeholder="ছোট বিবরণ">
+                                </div>
+
+                                <div>
+                                    <label for="icon">আইকন (ইমোজি বা লেখা)</label>
+                                    <input
+                                        id="icon"
+                                        placeholder="যেমন: 𝄞">
+                                </div>
+
+                                <div>
+                                    <label for="color">কার্ডের রং</label>
+
+                                    <select id="color">
+                                        <option value="red">লাল</option>
+                                        <option value="green">সবুজ</option>
+                                        <option value="blue">নীল</option>
+                                        <option value="orange">কমলা</option>
+                                        <option value="magenta">ম্যাজেন্টা</option>
+                                        <option value="teal">টিল</option>
+                                        <option value="olive">অলিভ</option>
+                                        <option value="maroon">মেরুন</option>
+                                        <option value="purple">বেগুনি</option>
+                                    </select>
+                                </div>
+
+                                <div style="grid-column:1/-1">
+
+                                    <label for="url">ওয়েবসাইট লিংক</label>
+
+                                    <input
+                                        id="url"
+                                        required
+                                        placeholder="https://example.com">
+
+                                </div>
+
+                                <div style="grid-column:1/-1">
+
+                                    <label for="password">
+                                        কার্ডের পাসওয়ার্ড (ঐচ্ছিক)
+                                    </label>
+
+                                    <input
+                                        id="password"
+                                        type="password"
+                                        placeholder="খালি রাখলে সরাসরি প্রবেশ করা যাবে">
+
+                                    <div class="small">
+                                        পাসওয়ার্ড-যুক্ত কার্ডে 🔒 চিহ্ন দেখাবে।
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="actions">
+
+                                <button class="btn primary"
+                                    type="submit" id="saveBtn">
+                                    💾 সংরক্ষণ
+                                </button>
+
+                                <button class="btn secondary"
+                                    type="button" id="cancelBtn">
+                                    বাতিল
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+                <div class="status" id="status">
+                    Firebase সংযোগের অপেক্ষায়...
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- =========================================
+         স্থির থ্রি লাইন মেনু
+         app-shell-এর বাইরে রাখা হয়েছে
+    ========================================== -->
+
+    <button class="mobile-menu-float" id="mobileToggle"
+        aria-label="মেনু" type="button">
+        ☰
+    </button>
+
+
+    <!-- =========================================
+         JAVASCRIPT শুরু
+    ========================================== -->
+
+    <script>
+
+        /* =========================================
+           ১. FIREBASE CONFIGURATION
+        ========================================== */
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyDTEQYIg419LmubNFAa2DT5awVgtFR4zZg",
+
+            authDomain: "secret-card-info.firebaseapp.com",
+
+            projectId: "secret-card-info",
+
+            storageBucket: "secret-card-info.firebasestorage.app",
+
+            messagingSenderId: "1057920675431",
+
+            appId: "1:1057920675431:web:931157e68857797ecc2ec2"
+
+        };
+
+        firebase.initializeApp(firebaseConfig);
+
+        const auth = firebase.auth();
+
+        const db = firebase.firestore();
+
+
+        /* =========================================
+           ২. অ্যাডমিন সেটিংস
+        ========================================== */
+
+        const ADMIN_EMAIL = "masumbillah6778@gmail.com";
+
+        const COLLECTION = "importantLinksCards";
+
+        const SYNC_DOC_ID = "__defaultLinksSync__";
+
+
+        /* =========================================
+           ৩. HTML-এর ডিফল্ট কার্ড
+        ========================================== */
+
+        const defaultLinks = [
+
+            {
+                id: "card-1",
+                title: "SRB - ৮ PB",
+                subtitle: "ফোনবুক",
+                icon: "📒",
+                color: "red",
+                url: "https://masumbillah6778.github.io/srb-8-phonebook/index.html",
+                password: ""
+            },
+
+            {
+                id: "card-2",
+                title: "বদলী রেশনীর তথ্য সংরক্ষণ",
+                subtitle: "ট্রান্সফার",
+                icon: "🏠",
+                color: "green",
+                url: "https://masumbillah6778.github.io/rab/online-data-storage-v9/",
+                password: ""
+            },
+
+            {
+                id: "card-3",
+                title: "বকেয়া রেশন ক্যালকুলেটর",
+                subtitle: "রেশন হিসাব",
+                icon: "🔎",
+                color: "blue",
+                url: "https://masumbillah6778.github.io/html/ration-bokeya-calculator.html",
+                password: ""
+            },
+
+            {
+                id: "card-4",
+                title: "বয়স ক্যালকুলেটরে",
+                subtitle: "বয়স হিসাব",
+                icon: "⚙️",
+                color: "orange",
+                url: "https://rab-8.github.io/html/age-calculator-v2.html",
+                password: ""
+            },
+
+            {
+                id: "card-5",
+                title: "মিউজিক লিরিক্স মেকার",
+                subtitle: "লিরিক্স মেকার",
+                icon: "👥",
+                color: "magenta",
+                url: "https://masumbillah6778.github.io/html/music-lyrics-json-maker.html",
+                password: ""
+            },
+
+            {
+                id: "card-6",
+                title: "লেখা থেকে কথা",
+                subtitle: "টেক্স টু ভয়েজ",
+                icon: "⬇️",
+                color: "teal",
+                url: "https://masumbillah6778.github.io/html/text-to-speech.html",
+                password: ""
+            },
+
+            {
+                id: "card-7",
+                title: "গুগল টিভি",
+                subtitle: "অ্যানড্রইড",
+                icon: "🌐",
+                color: "olive",
+                url: "https://masumbillah6778.github.io/android-tv-apk/index.html",
+                password: ""
+            },
+
+            {
+                id: "card-8",
+                title: "SRB",
+                subtitle: "স্পেশাল রেস্পন্স বেটালিয়ান",
+                icon: "✉️",
+                color: "maroon",
+                url: "https://rab-8.github.io/srb/index.html",
+                password: ""
+            },
+
+            {
+                id: "card-9",
+                title: "সিম্বল চ্যাটিং",
+                subtitle: "কোডিং",
+                icon: "✉️",
+                color: "purple",
+                url: "https://masumbillah6778.github.io/html/symbol-chating.html",
+                password: ""
+            },
+
+            {
+                id: "card-10",
+                title: "আপডেট চলছে",
+                subtitle: "নতুন",
+                icon: "📒",
+                color: "red",
+                url: "#",
+                password: ""
+            },
+
+            {
+                id: "card-11",
+                title: "আপডেট চলছে",
+                subtitle: "নতুন",
+                icon: "🏠",
+                color: "green",
+                url: "#",
+                password: ""
+            },
+
+            {
+                id: "card-12",
+                title: "আপডেট চলছে",
+                subtitle: "নতুন",
+                icon: "🔎",
+                color: "blue",
+                url: "#",
+                password: ""
+            },
+
+            {
+                id: "card-13",
+                title: "আপডেট চলছে",
+                subtitle: "নতুন",
+                icon: "⚙️",
+                color: "orange",
+                url: "#",
+                password: ""
+            },
+
+            {
+                id: "card-14",
+                title: "আপডেট চলছে",
+                subtitle: "নতুন",
+                icon: "👥",
+                color: "magenta",
+                url: "#",
+                password: ""
+            },
+
+            {
+                id: "card-15",
+                title: "আপডেট চলছে",
+                subtitle: "নতুন",
+                icon: "⬇️",
+                color: "teal",
+                url: "#",
+                password: ""
+            },
+
+            {
+                id: "card-16",
+                title: "আপডেট চলছে",
+                subtitle: "নতুন",
+                icon: "🌐",
+                color: "olive",
+                url: "#",
+                password: ""
+            },
+
+            {
+                id: "card-8",
+                title: "আপডেট চলছে",
+                subtitle: "নতুন",
+                icon: "✉️",
+                color: "maroon",
+                url: "https://rab-8.github.io/srb/index.html",
+                password: ""
+            },
+
+            {
+                id: "card-9",
+                title: "আপডেট চলছে",
+                subtitle: "নতুন",
+                icon: "✉️",
+                color: "purple",
+                url: "https://masumbillah6778.github.io/html/symbol-chating.html",
+                password: ""
+            }
+
+        ];
+
+
+        /* =========================================
+           ৪. প্রয়োজনীয় ভেরিয়েবল
+        ========================================== */
+
+        let cards = [];
+
+        let editingId = null;
+
+        let unsubscribe = null;
+
+        const $ = (id) => document.getElementById(id);
+
+
+        /* =========================================
+           ৫. স্ট্যাটাস মেসেজ
+        ========================================== */
+
+        function status(message) {
+
+            $("status").textContent = message;
+
+        }
+
+
+        /* =========================================
+           ৬. অ্যাডমিন যাচাই
+        ========================================== */
+
+        function isAdmin() {
+
+            return (
+
+                !!auth.currentUser &&
+
+                (auth.currentUser.email || "").toLowerCase() ===
+                ADMIN_EMAIL.toLowerCase()
+
+            );
+
+        }
+
+
+        /* =========================================
+           ৭. পেজ পরিবর্তন
+        ========================================== */
+
+        function showPage(page) {
+
+            document.querySelectorAll(".page").forEach((section) => {
+
+                section.classList.toggle(
+                    "active",
+                    section.id === "page-" + page
+                );
+
+            });
+
+            document.querySelectorAll(".side-nav button").forEach((button) => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.page === page
+                );
+
+            });
+
+            const names = {
+
+                dashboard: "গুরুত্বপূর্ণ লিংক ম্যানেজমেন্ট সিস্টেম",
+
+                cards: "সকল কার্ড",
+
+                backup: "ডাটা ব্যাকআপ ও আপলোড",
+
+                add: editingId ? "কার্ড সম্পাদনা" : "কার্ড অ্যাড"
+
+            };
+
+            $("headerTitle").textContent = names[page] || names.dashboard;
+
+            if (page === "cards") renderTable();
+
+            if (page === "dashboard") renderDashboard();
+
+            if (page === "add" && !editingId) resetForm();
+
+        }
+
+
+        document.querySelectorAll(".side-nav button").forEach((button) => {
+
+            button.addEventListener("click", () => {
+
+                showPage(button.dataset.page);
+
+                setSidebar(false);
+
+            });
+
+        });
+
+
+        /* =========================================
+           ৮. সাইডবার নিয়ন্ত্রণ
+        ========================================== */
+
+        const shell = document.querySelector(".app-shell");
+
+        const sidebar = $("sidebar");
+
+
+        function setSidebar(open) {
+
+            sidebar.classList.toggle("open", open);
+
+            shell.classList.toggle("sidebar-open", open);
+
+        }
+
+
+        $("sideToggle").onclick = () => setSidebar(false);
+
+
+        $("mobileToggle").onclick = () => {
+
+            setSidebar(!sidebar.classList.contains("open"));
+
+        };
+
+
+        $("sidebarOverlay").onclick = () => setSidebar(false);
+
+
+        /* =========================================
+           ৯. GOOGLE LOGIN
+        ========================================== */
+
+        $("loginBtn").onclick = async () => {
+
+            try {
+
+                const provider = new firebase.auth.GoogleAuthProvider();
+
+                provider.setCustomParameters({
+                    prompt: "select_account"
+                });
+
+                await auth.signInWithPopup(provider);
+
+            } catch (error) {
+
+                alert("Google লগইন ব্যর্থ: " + error.message);
+
+            }
+
+        };
+
+
+        $("logoutBtn").onclick = () => auth.signOut();
+
+
+        /* =========================================
+           ১০. পুরোনো কার্ড ID ঠিক করা
+        ========================================== */
+
+        async function migrateCard9Id() {
+
+            const oldId = "সিম্বল ট্রান্সলেটর";
+
+            const newId = "card-9";
+
+            const oldRef = db.collection(COLLECTION).doc(oldId);
+
+            const newRef = db.collection(COLLECTION).doc(newId);
+
+
+            await db.runTransaction(async (tx) => {
+
+                const oldSnap = await tx.get(oldRef);
+
+                const newSnap = await tx.get(newRef);
+
+                if (!oldSnap.exists) return;
+
+                const oldData = oldSnap.data();
+
+                const newData = newSnap.exists ? newSnap.data() : {};
+
+                tx.set(newRef, {
+                    ...oldData,
+                    ...newData,
+                    id: newId
+                });
+
+                tx.delete(oldRef);
+
+            });
+
+        }
+
+
+        /* =========================================
+           ১১. HTML থেকে FIREBASE AUTO SYNC
+        ========================================== */
+
+        async function syncDefaultCards() {
+
+            const collection = db.collection(COLLECTION);
+
+            await db.runTransaction(async (tx) => {
+
+                const entries = defaultLinks.map((item, index) => {
+
+                    if (
+                        !item.id ||
+                        item.id === SYNC_DOC_ID ||
+                        item.id.includes("/")
+                    ) {
+                        throw new Error("অবৈধ Default Card ID: " + item.id);
+                    }
+
+                    return {
+
+                        item,
+
+                        index,
+
+                        ref: collection.doc(item.id)
+
+                    };
+
+                });
+
+
+                const existing = [];
+
+                for (const entry of entries) {
+
+                    const snap = await tx.get(entry.ref);
+
+                    existing.push({
+
+                        ...entry,
+
+                        snap
+
+                    });
+
+                }
+
+
+                existing.forEach(({ item, index, ref, snap }) => {
+
+                    const oldData = snap.exists ? snap.data() : {};
+
+
+                    const updatedData = {
+
+                        title: item.title,
+
+                        subtitle: item.subtitle || "",
+
+                        icon: item.icon || "🔗",
+
+                        color: item.color || "blue",
+
+                        url: item.url || "",
+
+                        id: item.id,
+
+                        order: oldData.order ?? (100000 + index),
+
+                        password: snap.exists
+                            ? (oldData.password ?? "")
+                            : (item.password || ""),
+
+                        ...(oldData.createdAt
+                            ? {}
+                            : {
+                                createdAt:
+                                    firebase.firestore.FieldValue.serverTimestamp()
+                            }),
+
+                        syncedAt:
+                            firebase.firestore.FieldValue.serverTimestamp()
+
+                    };
+
+
+                    tx.set(ref, updatedData, { merge: true });
+
+                });
+
+            });
+
+            console.log("HTML থেকে Firebase Sync সফল হয়েছে।");
+
+        }
+
+
+        /* =========================================
+           ১২. GOOGLE LOGIN + FIREBASE REAL-TIME
+        ========================================== */
+
+        auth.onAuthStateChanged(async (user) => {
+
+            if (unsubscribe) {
+
+                unsubscribe();
+
+                unsubscribe = null;
+
+            }
+
+
+            if (!user) {
+
+                $("accountEmail").textContent = "Google লগইন প্রয়োজন";
+
+                $("loginBtn").style.display = "block";
+
+                $("logoutBtn").style.display = "none";
+
+                cards = [];
+
+                renderDashboard();
+
+                renderTable();
+
+                status("অ্যাডমিন কাজ করতে Google Login করুন।");
+
+                return;
+
+            }
+
+
+            if ((user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+
+                alert("এই Google অ্যাকাউন্টের Admin অনুমতি নেই।");
+
+                await auth.signOut();
+
+                return;
+
+            }
+
+
+            $("accountEmail").textContent = user.email;
+
+            $("dashEmail").textContent = user.email;
+
+            $("loginBtn").style.display = "none";
+
+            $("logoutBtn").style.display = "block";
+
+
+            status("Firebase Firestore সংযুক্ত হচ্ছে...");
+
+
+            try {
+
+                await migrateCard9Id();
+
+                await syncDefaultCards();
+
+                status("HTML থেকে Firebase Sync সফল হয়েছে।");
+
+            } catch (error) {
+
+                console.error(error);
+
+                status("Firebase Sync Error: " + error.message);
+
+                return;
+
+            }
+
+
+            unsubscribe = db.collection(COLLECTION).onSnapshot(
+
+                (snapshot) => {
+
+                    cards = snapshot.docs
+
+                        .filter((doc) => doc.id !== SYNC_DOC_ID)
+
+                        .map((doc) => ({
+
+                            ...doc.data(),
+
+                            id: doc.id
+
+                        }))
+
+                        .sort((a, b) =>
+
+                            Number(a.order ?? 9999) -
+                            Number(b.order ?? 9999)
+
+                        );
+
+
+                    renderDashboard();
+
+                    renderTable();
+
+
+                    status(
+                        "✅ Firestore থেকে " +
+                        cards.length +
+                        "টি কার্ড লোড হয়েছে।"
+                    );
+
+                },
+
+                (error) => {
+
+                    console.error(error);
+
+                    status("Firestore Error: " + error.message);
+
+                }
+
+            );
+
+        });
+
+
+        /* =========================================
+           ১৩. ড্যাশবোর্ড কার্ড দেখানো
+        ========================================== */
+
+        function renderDashboard() {
+
+            $("dashCount").textContent = cards.length + " টি";
+
+            $("dashViews").textContent =
+
+                (localStorage.getItem("importantLinksViews_admin") || "0")
+                + " বার";
+
+
+            const box = $("dashboardCards");
+
+            box.replaceChildren();
+
+
+            cards.forEach((item) => {
+
+                const card = document.createElement("article");
+
+                card.className = "card " + (item.color || "blue");
+
+
+                if (item.password) {
+
+                    const lock = document.createElement("span");
+
+                    lock.className = "lock-badge";
+
+                    lock.textContent = "🔒";
+
+                    card.append(lock);
+
+                }
+
+
+                const top = document.createElement("div");
+
+                top.className = "card-top";
+
+
+                const icon = document.createElement("div");
+
+                icon.className = "icon-wrap";
+
+                icon.textContent = item.icon || "🔗";
+
+
+                const content = document.createElement("div");
+
+                content.className = "card-content";
+
+
+                const title = document.createElement("h2");
+
+                title.textContent = item.title || "";
+
+
+                const sub = document.createElement("div");
+
+                sub.className = "subtitle";
+
+                sub.textContent = item.subtitle || "";
+
+
+                content.append(title, sub);
+
+                top.append(icon, content);
+
+
+                const bottom = document.createElement("div");
+
+                bottom.className = "card-bottom";
+
+
+                const visit = document.createElement("div");
+
+                visit.className = "visit";
+
+                visit.textContent = "সাইটে যান →";
+
+
+                bottom.append(visit);
+
+                card.append(top, bottom);
+
+
+                card.onclick = () => openCard(item);
+
+                box.append(card);
+
+            });
+
+        }
+
+
+        /* =========================================
+           ১৪. কার্ড ওপেন
+        ========================================== */
+
+        function openCard(item) {
+
+            const url = String(item.url || "").trim();
+
+
+            if (!url) {
+
+                alert("লিংক দেওয়া হয়নি।");
+
+                return;
+
+            }
+
+
+            if (item.password) {
+
+                const entered = prompt(
+                    "🔒 " + item.title + " — পাসওয়ার্ড দিন"
+                );
+
+
+                if (entered === null) return;
+
+
+                if (entered !== String(item.password)) {
+
+                    alert("পাসওয়ার্ড সঠিক নয়।");
+
+                    return;
+
+                }
+
+            }
+
+
+            const views = Number(
+
+                localStorage.getItem("importantLinksViews_admin") || 0
+
+            );
+
+
+            localStorage.setItem(
+
+                "importantLinksViews_admin",
+
+                String(views + 1)
+
+            );
+
+
+            location.href = url;
+
+        }
+
+
+        /* =========================================
+           ১৫. সকল কার্ডের টেবিল
+        ========================================== */
+
+        function renderTable() {
+
+            const body = $("tableBody");
+
+            body.replaceChildren();
+
+
+            $("count").textContent =
+                "(মোট: " + cards.length + " টি)";
+
+
+            $("empty").hidden = cards.length > 0;
+
+
+            cards.forEach((item, index) => {
+
+                const row = document.createElement("tr");
+
+
+                [index + 1, item.title || "", item.url || ""]
+
+                    .forEach((value, i) => {
+
+                        const td = document.createElement("td");
+
+                        td.textContent = value;
+
+                        if (i === 1) td.className = "name";
+
+                        row.append(td);
+
+                    });
+
+
+                const pw = document.createElement("td");
+
+                pw.textContent = item.password ? "🔒" : "—";
+
+                row.append(pw);
+
+
+                const actions = document.createElement("td");
+
+
+                const edit = document.createElement("button");
+
+                edit.className = "icon-action edit";
+
+                edit.textContent = "✏️";
+
+                edit.onclick = () => editCard(item.id);
+
+
+                const del = document.createElement("button");
+
+                del.className = "icon-action del";
+
+                del.textContent = "🗑️";
+
+                del.onclick = () => deleteCard(item.id);
+
+
+                actions.append(edit, del);
+
+                row.append(actions);
+
+                body.append(row);
+
+            });
+
+        }
+
+
+        /* =========================================
+           ১৬. ফর্ম রিসেট
+        ========================================== */
+
+        function resetForm() {
+
+            $("cardForm").reset();
+
+            editingId = null;
+
+            $("formTitle").textContent = "➕ নতুন কার্ড যুক্ত করুন";
+
+            $("saveBtn").textContent = "💾 সংরক্ষণ";
+
+        }
+
+
+        /* =========================================
+           ১৭. কার্ড সম্পাদনা
+        ========================================== */
+
+        function editCard(id) {
+
+            const item = cards.find((card) => card.id === id);
+
+            if (!item) return;
+
+
+            editingId = id;
+
+
+            $("title").value = item.title || "";
+
+            $("subtitle").value = item.subtitle || "";
+
+            $("icon").value = item.icon || "";
+
+            $("color").value = item.color || "blue";
+
+            $("url").value = item.url || "";
+
+            $("password").value = item.password || "";
+
+
+            $("formTitle").textContent = "✏️ কার্ড সম্পাদনা";
+
+            $("saveBtn").textContent = "💾 পরিবর্তন সংরক্ষণ";
+
+
+            showPage("add");
+
+        }
+
+
+        /* =========================================
+           ১৮. কার্ড ডিলিট
+        ========================================== */
+
+        async function deleteCard(id) {
+
+            const item = cards.find((card) => card.id === id);
+
+
+            if (
+
+                !item ||
+
+                !confirm("“" + item.title + "” কার্ডটি মুছে ফেলবেন?")
+
+            ) {
+
+                return;
+
+            }
+
+
+            try {
+
+                await db.collection(COLLECTION).doc(String(id)).delete();
+
+                status("কার্ড মুছে ফেলা হয়েছে।");
+
+            } catch (error) {
+
+                alert("মুছতে সমস্যা: " + error.message);
+
+            }
+
+        }
+
+
+        /* =========================================
+           ১৯. নতুন কার্ড সংরক্ষণ ও সম্পাদনা
+        ========================================== */
+
+        $("cardForm").addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+
+            if (!isAdmin()) {
+
+                alert("আগে Admin Google Login করুন।");
+
+                return;
+
+            }
+
+
+            const title = $("title").value.trim();
+
+            let url = $("url").value.trim();
+
+
+            if (!title || !url) return;
+
+
+            if (!/^(https?:\/\/|tel:|mailto:|#)/i.test(url)) {
+
+                url = "https://" + url;
+
+            }
+
+
+            const record = {
+
+                title,
+
+                subtitle: $("subtitle").value.trim(),
+
+                icon: $("icon").value.trim() || "🔗",
+
+                color: $("color").value,
+
+                url,
+
+                password: $("password").value,
+
+                updatedAt:
+                    firebase.firestore.FieldValue.serverTimestamp()
+
+            };
+
+
+            const btn = $("saveBtn");
+
+            const wasEditing = Boolean(editingId);
+
+
+            btn.disabled = true;
+
+            btn.textContent = "সংরক্ষণ হচ্ছে...";
+
+
+            try {
+
+                if (wasEditing) {
+
+                    const stableId = String(editingId);
+
+
+                    await db.collection(COLLECTION)
+
+                        .doc(stableId)
+
+                        .set({
+
+                            ...record,
+
+                            id: stableId
+
+                        }, { merge: true });
+
+
+                    status(
+                        "✅ পুরোনো কার্ডের ID অপরিবর্তিত রেখে আপডেট হয়েছে।"
+                    );
+
+                } else {
+
+                    const generatedId =
+                        db.collection(COLLECTION).doc().id;
+
+
+                    const newId = "card-" + generatedId;
+
+
+                    const newRef =
+                        db.collection(COLLECTION).doc(newId);
+
+
+                    const maxOrder = cards.reduce(
+
+                        (max, item) => Math.max(
+                            max,
+                            Number(item.order) || 0
+                        ),
+
+                        0
+
+                    );
+
+
+                    await newRef.set({
+
+                        ...record,
+
+                        id: newId,
+
+                        order: maxOrder + 1,
+
+                        createdAt:
+                            firebase.firestore.FieldValue.serverTimestamp()
+
+                    });
+
+
+                    status("✅ নতুন কার্ড যুক্ত হয়েছে।");
+
+                }
+
+
+                resetForm();
+
+                showPage("cards");
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("সংরক্ষণ হয়নি: " + error.message);
+
+                status("সংরক্ষণ ব্যর্থ: " + error.message);
+
+            } finally {
+
+                btn.disabled = false;
+
+                btn.textContent = editingId
+                    ? "💾 পরিবর্তন সংরক্ষণ"
+                    : "💾 সংরক্ষণ";
+
+            }
+
+        });
+
+
+        /* বাতিল বাটন */
+
+        $("cancelBtn").onclick = () => {
+
+            resetForm();
+
+            showPage("cards");
+
+        };
+
+
+        /* =========================================
+           ২০. BACKUP DOWNLOAD
+        ========================================== */
+
+        function downloadBackup() {
+
+            if (!isAdmin()) {
+
+                alert("আগে Admin Google Login করুন।");
+
+                return;
+
+            }
+
+
+            if (!cards.length) {
+
+                alert("ব্যাকআপ করার মতো কোনো কার্ড নেই।");
+
+                return;
+
+            }
+
+
+            const backup = {
+
+                app: COLLECTION,
+
+                version: 1,
+
+                exportedAt: new Date().toISOString(),
+
+                cards: cards.map((item) => ({ ...item }))
+
+            };
+
+
+            const blob = new Blob(
+
+                [JSON.stringify(backup, null, 2)],
+
+                { type: "application/json" }
+
+            );
+
+
+            const fileUrl = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            const date = new Date().toISOString().slice(0, 10);
+
+
+            link.href = fileUrl;
+
+            link.download = "important-links-backup-" + date + ".json";
+
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+
+            setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
+
+
+            status("✅ ব্যাকআপ ফাইল ডাউনলোড শুরু হয়েছে।");
+
+        }
+
+
+        $("downloadBackupBtn").onclick = downloadBackup;
+
+
+        /* =========================================
+           ২১. BACKUP RESTORE
+        ========================================== */
+
+        $("restoreBtn").onclick = async () => {
+
+            if (!isAdmin()) {
+
+                alert("আগে Admin Google Login করুন।");
+
+                return;
+
+            }
+
+
+            const file = $("backupFile").files[0];
+
+
+            if (!file) {
+
+                alert("প্রথমে একটি JSON ব্যাকআপ ফাইল নির্বাচন করুন।");
+
+                return;
+
+            }
+
+
+            if (file.size > 10 * 1024 * 1024) {
+
+                alert("ফাইলটি অনেক বড়। ১০ MB-এর ছোট ব্যাকআপ ফাইল নির্বাচন করুন।");
+
+                return;
+
+            }
+
+
+            try {
+
+                const backup = JSON.parse(await file.text());
+
+
+                if (!backup || !Array.isArray(backup.cards)) {
+
+                    throw new Error("সঠিক ব্যাকআপ ফাইল নয়।");
+
+                }
+
+
+                const normalized = [];
+
+                const usedIds = new Set();
+
+
+                for (const item of backup.cards) {
+
+                    if (
+                        !item ||
+                        typeof item !== "object" ||
+                        Array.isArray(item)
+                    ) {
+
+                        throw new Error("ব্যাকআপে ভুল কার্ড ডাটা পাওয়া গেছে।");
+
+                    }
+
+
+                    let id = String(item.id || "").trim();
+
+
+                    if (!id) {
+
+                        throw new Error("একটি কার্ডের ID পাওয়া যায়নি।");
+
+                    }
+
+
+                    if (id === "সিম্বল ট্রান্সলেটর") {
+
+                        id = "card-9";
+
+                    }
+
+
+                    if (
+
+                        id === SYNC_DOC_ID ||
+
+                        id.includes("/") ||
+
+                        id.length > 150
+
+                    ) {
+
+                        throw new Error("অবৈধ বা সংরক্ষিত Card ID: " + id);
+
+                    }
+
+
+                    if (usedIds.has(id)) {
+
+                        throw new Error(
+                            "ব্যাকআপে একই Card ID একাধিকবার আছে: " + id
+                        );
+
+                    }
+
+
+                    usedIds.add(id);
+
+                    normalized.push({ ...item, id });
+
+                }
+
+
+                if (!normalized.length) {
+
+                    alert("ব্যাকআপে কোনো কার্ড পাওয়া যায়নি।");
+
+                    return;
+
+                }
+
+
+                if (
+
+                    !confirm(
+
+                        normalized.length +
+
+                        "টি কার্ড আপলোড করা হবে।\n\n" +
+
+                        "একই ID থাকলে আপডেট হবে, নতুন ID হলে নতুন কার্ড যুক্ত হবে।\n" +
+
+                        "অন্য কার্ড মুছে ফেলা হবে না।\n\n" +
+
+                        "চালিয়ে যাবেন?"
+
+                    )
+
+                ) {
+
+                    return;
+
+                }
+
+
+                const btn = $("restoreBtn");
+
+                btn.disabled = true;
+
+                btn.textContent = "আপলোড হচ্ছে...";
+
+
+                try {
+
+                    for (let i = 0; i < normalized.length; i += 400) {
+
+                        const batch = db.batch();
+
+
+                        normalized.slice(i, i + 400).forEach((item) => {
+
+                            const record = { ...item };
+
+                            delete record.id;
+
+
+                            batch.set(
+
+                                db.collection(COLLECTION).doc(item.id),
+
+                                {
+
+                                    ...record,
+
+                                    id: item.id,
+
+                                    restoredAt:
+                                        firebase.firestore.FieldValue.serverTimestamp()
+
+                                },
+
+                                { merge: true }
+
+                            );
+
+                        });
+
+
+                        await batch.commit();
+
+                    }
+
+
+                    $("backupFile").value = "";
+
+
+                    status(
+                        "✅ " + normalized.length +
+                        "টি কার্ড সফলভাবে আপলোড হয়েছে।"
+                    );
+
+
+                    alert(
+
+                        "✅ ডাটা আপলোড সফল হয়েছে!\n" +
+
+                        normalized.length +
+
+                        "টি কার্ড পুনরুদ্ধার করা হয়েছে।"
+
+                    );
+
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert("ডাটা আপলোড করতে সমস্যা হয়েছে: " + error.message);
+
+                    status("ডাটা আপলোড ব্যর্থ: " + error.message);
+
+                } finally {
+
+                    btn.disabled = false;
+
+                    btn.textContent = "⬆️ ডাটা আপলোড করুন";
+
+                }
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("ব্যাকআপ ফাইল পড়তে সমস্যা হয়েছে: " + error.message);
+
+            }
+
+        };
+
+
+        /* =========================================
+           JAVASCRIPT শেষ
+        ========================================== */
+
+    </script>
+
+</body>
+</html>
