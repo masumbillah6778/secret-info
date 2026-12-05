@@ -538,63 +538,63 @@ button {
 ===================================== */
 
 .coral {
-  --accent: #ff5365;
+  --accent: #ff0000;
   --pale: #fff0f2;
   --edge: #ffc6ce;
   --ink: #b30d39;
 }
 
 .blue {
-  --accent: #087ee1;
+  --accent: #0000ff;
   --pale: #e6f4ff;
   --edge: #a8dfff;
   --ink: #0750a5;
 }
 
 .green {
-  --accent: #05a94f;
+  --accent: #008000;
   --pale: #e8ffed;
   --edge: #b8f1c6;
   --ink: #08743d;
 }
 
 .purple {
-  --accent: #6c3ce8;
+  --accent: #800080;
   --pale: #f0eaff;
   --edge: #d2c2ff;
   --ink: #4a22b9;
 }
 
 .orange {
-  --accent: #f47a00;
+  --accent: #ffa500;
   --pale: #fff4df;
   --edge: #ffdc8c;
   --ink: #b94700;
 }
 
 .teal {
-  --accent: #08a0b4;
+  --accent: #008080;
   --pale: #e2fbfc;
   --edge: #a0e9ee;
   --ink: #00778d;
 }
 
 .royal {
-  --accent: #3267ee;
+  --accent: #000080;
   --pale: #eaf0ff;
   --edge: #b8d0ff;
   --ink: #1745b5;
 }
 
 .pink {
-  --accent: #e62e85;
+  --accent: #ff00ff;
   --pale: #fff0f7;
   --edge: #ffc5e0;
   --ink: #bd1262;
 }
 
 .violet {
-  --accent: #6738d7;
+  --accent: #808000;
   --pale: #f0ebff;
   --edge: #d0c0ff;
   --ink: #4b22b4;
