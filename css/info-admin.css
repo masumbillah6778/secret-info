@@ -624,6 +624,40 @@ td.name {
     padding: 15px;
   }
 }
+
+/* =====================================
+   ডেস্কটপ ও ল্যাপটপ সাইডবার নিয়ন্ত্রণ
+===================================== */
+
+@media (min-width: 769px) {
+
+    /* সাইডবার ডিফল্টভাবে বন্ধ */
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    /* মেনুতে ক্লিক করলে সাইডবার খুলবে */
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* সাইডবার বন্ধ থাকলে মূল কনটেন্ট */
+    .main-area {
+        margin-left: 0;
+        width: 100%;
+        transition: margin-left 0.3s ease;
+    }
+
+    /* সাইডবার খোলা থাকলে */
+    .app-shell.sidebar-open .main-area {
+        margin-left: 260px;
+        width: calc(100% - 260px);
+    }
+
+}
+
+
 @media (max-width: 650px) {
   .sidebar-overlay {
     position: fixed;
@@ -640,7 +674,7 @@ td.name {
   }
   .sidebar {
     transform: translateX(-100%);
-    width: 250px;
+    width: 240px;
     height: 100vh;
     height: 100dvh;
     box-shadow: 8px 0 24px #0003;
