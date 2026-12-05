@@ -16,23 +16,6 @@
     <link rel="stylesheet"
         href="mmmm.css">
 
-    <!-- থ্রি লাইন মেনু নির্দিষ্ট স্থানে স্থির রাখার সংশোধন -->
-    <style>
-        .mobile-menu-float {
-            position: fixed !important;
-            top: 15px !important;
-            left: 15px !important;
-            right: auto !important;
-            z-index: 100000 !important;
-            display: flex !important;
-            transform: none !important;
-        }
-
-        .mobile-menu-float:focus {
-            outline-offset: 3px;
-        }
-    </style>
-
     <!-- Firebase লাইব্রেরি -->
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -50,7 +33,7 @@
         <aside class="sidebar" id="sidebar">
 
             <button class="menu-toggle" id="sideToggle" aria-label="মেনু">
-                ☰
+                
             </button>
 
             <div class="profile">
