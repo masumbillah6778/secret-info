@@ -74,14 +74,37 @@ button {
   border-radius: 10px;
 }
 
+
+
+
+/* থ্রি লাইন মেনু নির্দিষ্ট স্থানে স্থির রাখার সংশোধন */
+.mobile-menu-float {
+  position: fixed !important;
+  top: 15px !important;
+  left: 15px !important;
+  right: auto !important;
+  z-index: 100000 !important;
+  display: flex !important;
+  transform: none !important;
+}
+
+.mobile-menu-float:focus {
+  outline-offset: 3px;
+}
+
+
+
+
+
+
 .menu-toggle {
-  width: 64px;
-  height: 58px;
+  width: 0px;
+  height: 0px;
   flex: 0 0 auto;
   border: 0;
   border-radius: 13px;
   background: #ffffff18;
-  color: #fff;
+  color: ;
   font-size: 34px;
   margin: 0 0 22px 7px;
 }
