@@ -655,6 +655,23 @@ td.name {
         width: calc(100% - 260px);
     }
 
+  /* =====================================
+   ডেস্কটপে থ্রি-লাইন মেনু সবসময় দৃশ্যমান
+===================================== */
+
+    .mobile-menu-float {
+        display: flex !important;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 10000;
+        cursor: pointer;
+    }
+
+    .sidebar.open ~ .main-area .mobile-menu-float {
+        left: 275px;
+    }
+
 }
 
 
